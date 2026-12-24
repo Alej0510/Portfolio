@@ -13,6 +13,7 @@ import { navigate } from "astro:transitions/client";
  */
 export function goBack(fallback = "/") {
   if (typeof window === "undefined") return;
+  if (typeof fallback !== "string") fallback = "/";
   // Astro's ClientRouter stamps an index into history.state on every page.
   if (window.history.state?.index > 0) {
     window.history.back();

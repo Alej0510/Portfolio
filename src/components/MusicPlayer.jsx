@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { normalizePath } from "../lib/path";
 import { goBack } from "../lib/navigation";
+import { useIsMobile } from "../lib/useIsMobile";
 import walkmanImg from "../assets/images/player/walkman.webp";
 import earcupImg from "../assets/images/player/earcup.webp";
 // Astro 7 resolves local image imports to ImageMetadata ({ src, width, height })
@@ -51,21 +52,18 @@ const ROUTE_THEMES = {
 /**
  * Current route path, kept in sync with Astro's ClientRouter. The player
  * island is persisted across navigations (transition:persist), so it never
- * remounts — instead we re-read the pathname on every `astro:page-load`.
+ * remounts. Hydration-safe: during hydration the server snapshot ("/") is
+ * used so the first client render matches the prerendered HTML, then the
+ * real pathname applies on the post-hydration pass and every `astro:page-load`.
  */
+const pathnameSubscribe = (cb) => {
+  document.addEventListener("astro:page-load", cb);
+  return () => document.removeEventListener("astro:page-load", cb);
+};
+const pathnameClientSnapshot = () => normalizePath(window.location.pathname);
+
 function useCurrentPath() {
-  const [pathname, setPathname] = useState(() =>
-    typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/",
-  );
-
-  useEffect(() => {
-    const update = () => setPathname(normalizePath(window.location.pathname));
-    update();
-    document.addEventListener("astro:page-load", update);
-    return () => document.removeEventListener("astro:page-load", update);
-  }, []);
-
-  return pathname;
+  return useSyncExternalStore(pathnameSubscribe, pathnameClientSnapshot, () => "/");
 }
 
 function fmtTime(sec) {
@@ -147,6 +145,7 @@ export default function MusicPlayer({
   initialVolume = 0.4,
 }) {
   const pathname = useCurrentPath();
+  const isMobile = useIsMobile();
   const resolvedTracks =
     tracks.length > 0
       ? tracks
@@ -354,6 +353,32 @@ export default function MusicPlayer({
   const fillW = 198 * progress;
   const starX = 12 + fillW;
   const activeLevel = muted ? 0 : volSteps;
+
+  // The Walkman (and BGM) is removed entirely on mobile — only the themed BACK
+  // pill (the one that sits beside the HUD button on desktop) survives, so
+  // touch users still have an in-page way to go back.
+  if (isMobile) {
+    if (pathname === "/") return null;
+    return (
+      <div className="p3m-back-dock">
+        <button
+          type="button"
+          className="p3m-back-btn"
+          onClick={() => goBack()}
+          style={{
+            background: `${theme.deep}e8`,
+            borderColor: theme.accent,
+            color: theme.accent,
+          }}
+          aria-label="Go back to the previous page"
+          title="Go back"
+        >
+          <ChevronIcon accent={theme.accent} deep={theme.deep} rot={180} />
+          <span>BACK</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -621,7 +646,7 @@ export default function MusicPlayer({
               <button
                 type="button"
                 className="p3m-back-btn"
-                onClick={goBack}
+                onClick={() => goBack()}
                 style={{
                   background: `${theme.deep}e8`,
                   borderColor: theme.accent,

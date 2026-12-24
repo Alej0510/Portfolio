@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useSyncExternalStore } from "react";
 import { createBackgroundScene } from "./backgroundScenes";
 import "./AbstractBackground.css";
 
@@ -241,14 +241,16 @@ const AbstractBackground = memo(function AbstractBackground({ variant = "menu" }
   const resolved = LAYERS[variant] ? variant : "menu";
   const Layers = LAYERS[resolved];
   const canvasRef = useRef(null);
-  const [paused, setPaused] = useState(() => typeof document !== "undefined" && document.hidden);
-
-  useEffect(() => {
-    const onVisibility = () => setPaused(document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    onVisibility();
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, []);
+  // Hydration-safe visibility: server snapshot is always "visible", so the
+  // first client render matches the prerendered HTML even in hidden tabs.
+  const paused = useSyncExternalStore(
+    (cb) => {
+      document.addEventListener("visibilitychange", cb);
+      return () => document.removeEventListener("visibilitychange", cb);
+    },
+    () => document.hidden,
+    () => false,
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;

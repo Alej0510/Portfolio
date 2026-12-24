@@ -649,7 +649,7 @@
     bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 15006;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
     pointer-events: all;
   }

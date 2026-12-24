@@ -138,7 +138,7 @@ export default function ResumePage() {
             <div className="sl-sublist-label">LIST ({current.entries.length})</div>
             {current.entries.map((item, idx) => (
               <div
-                key={item.label}
+                key={`${item.label}-${idx}`}
                 className={`sl-row-outer${safeEntry === idx ? " active" : ""}`}
               >
                 <div className="sl-row-slash" aria-hidden="true" />
@@ -177,9 +177,6 @@ export default function ResumePage() {
       </div>
 
       <div className="sl-mobile-controls" aria-label="Resume mobile controls">
-        <button className="sl-mobile-btn" type="button" onClick={() => goBack()}>
-          BACK
-        </button>
         <button className="sl-mobile-btn" type="button" onClick={() => stepArcana(1)}>
           NEXT SECTION
         </button>

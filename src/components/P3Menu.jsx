@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { navigate } from "astro:transitions/client";
+import { useIsMobile } from "../lib/useIsMobile";
 import profile from "../data/profile";
 import "./P3Menu.css";
 
@@ -15,16 +16,7 @@ const CLIP_POLY = (w, h) => `polygon(0px 0px, ${w}px ${h * 0.5}px, 0px ${h}px)`;
 
 export default function P3Menu() {
   const [active, setActive] = useState(0);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 768px)");
-    const handler = (e) => setIsMobile(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
+  const isMobile = useIsMobile();
 
   const activate = (idx) => setActive(idx);
 

@@ -189,9 +189,6 @@ export default function GitHubPage() {
       </div>
 
       <div className="cp-mobile-controls" aria-label="GitHub mobile controls">
-        <button className="cp-mobile-btn" type="button" onClick={() => goBack()}>
-          BACK
-        </button>
         <button className="cp-mobile-btn" type="button" onClick={() => window.open(current.url, "_blank")}>
           OPEN REPO
         </button>

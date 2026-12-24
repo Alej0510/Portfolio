@@ -164,9 +164,6 @@ export default function SideProjPage() {
       </div>
 
       <div className="qst-mobile-controls" aria-label="Projects mobile controls">
-        <button className="qst-mobile-btn" type="button" onClick={() => goBack()}>
-          BACK
-        </button>
         <button
           className="qst-mobile-btn"
           type="button"

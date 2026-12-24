@@ -302,9 +302,6 @@ export default function Socials() {
       </div>
 
       <div className="eq-mobile-controls" aria-label="Socials mobile controls">
-        <button className="eq-mobile-btn" type="button" onClick={() => goBack()}>
-          BACK
-        </button>
         <button
           className="eq-mobile-btn"
           type="button"

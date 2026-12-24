@@ -311,13 +311,6 @@ export default function AboutMe() {
         <button
           className="sc-mobile-btn"
           type="button"
-          onClick={() => (revealed ? setRevealed(false) : goBack())}
-        >
-          {revealed ? "CLOSE" : "BACK"}
-        </button>
-        <button
-          className="sc-mobile-btn"
-          type="button"
           onClick={() => (revealed ? stepTab(1) : setRevealed(true))}
         >
           {revealed ? "NEXT VIEW" : "INSPECT"}

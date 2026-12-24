@@ -478,11 +478,25 @@
   padding-top: 2px;
 }
 
+/* Mobile: only the BACK pill survives the removed Walkman */
+.p3m-back-dock {
+  position: fixed;
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
+  right: 12px;
+  z-index: 20000;
+  display: flex;
+  pointer-events: none;
+  user-select: none;
+}
+.p3m-back-dock .p3m-back-btn {
+  pointer-events: auto;
+}
+
 @media (max-width: 768px) {
+  /* Mobile: the Walkman (and BGM) is removed entirely — hide the server-rendered
+     dock so it never flashes before the island hydrates and unmounts itself. */
   .p3m-dock {
-    bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
-    right: 12px;
-    gap: 6px;
+    display: none !important;
   }
   .p3m-walkman {
     width: 36px;
