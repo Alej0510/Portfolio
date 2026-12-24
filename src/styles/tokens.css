@@ -1,16 +1,15 @@
 /* ==========================================================================
-   Persona 3 Reload Portfolio — Unified Design Tokens
-   Preserves P3R's Dark Hour HUD aesthetic while keeping typography,
-   colors, spacing, and motion consistent across every screen.
+  Portfolio — Unified Design Toke.
    ========================================================================== */
 
 :root {
   /* Typography */
-  --font-display: 'Anton', Impact, sans-serif;
-  --font-hud: 'Bebas Neue', 'Barlow Condensed', sans-serif;
-  --font-hud-condensed: 'Barlow Condensed', sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-hud: "Bebas Neue", "Barlow Condensed", sans-serif;
+  --font-hud-condensed: "Barlow Condensed", sans-serif;
+  --font-body:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Tartarus Dark Hour Neutral Ramp (Ink-tinted) */
   --p3-black: #050814;

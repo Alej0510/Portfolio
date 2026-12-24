@@ -45,7 +45,16 @@ function pointsToAttr(coords) {
  * origin sits near a screen edge for most routes, the lines are long enough to
  * sweep across the whole viewport from there.
  */
-function buildSpeedlines({ count, seed, cx, cy, inner, outer, width, jitter = 0.5 }) {
+function buildSpeedlines({
+  count,
+  seed,
+  cx,
+  cy,
+  inner,
+  outer,
+  width,
+  jitter = 0.5,
+}) {
   const rng = makeRng(seed);
   const lines = [];
   for (let i = 0; i < count; i++) {
@@ -75,15 +84,42 @@ const FRAME_LINES = [
 
 const IMPACT_LINES = Object.fromEntries(
   Object.entries(IMPACT_FRAMES).map(([variant, entry]) => {
-    const [originX, originY] = entry.origin.split(/\s+/).map((v) => parseFloat(v) / 100);
+    const [originX, originY] = entry.origin
+      .split(/\s+/)
+      .map((v) => parseFloat(v) / 100);
     const cx = originX * VIEW_W;
     const cy = originY * VIEW_H;
     return [
       variant,
       {
-        negative: buildSpeedlines({ count: 20, seed: 11, cx, cy, inner: [190, 520], outer: [900, 1500], width: [0.22, 1] }),
-        onebit: buildSpeedlines({ count: 13, seed: 23, cx, cy, inner: [170, 460], outer: [820, 1400], width: [0.5, 1.7], jitter: 0.4 }),
-        afterimage: buildSpeedlines({ count: 12, seed: 37, cx, cy, inner: [210, 470], outer: [760, 1300], width: [0.7, 2.2] }),
+        negative: buildSpeedlines({
+          count: 20,
+          seed: 11,
+          cx,
+          cy,
+          inner: [190, 520],
+          outer: [900, 1500],
+          width: [0.22, 1],
+        }),
+        onebit: buildSpeedlines({
+          count: 13,
+          seed: 23,
+          cx,
+          cy,
+          inner: [170, 460],
+          outer: [820, 1400],
+          width: [0.5, 1.7],
+          jitter: 0.4,
+        }),
+        afterimage: buildSpeedlines({
+          count: 12,
+          seed: 37,
+          cx,
+          cy,
+          inner: [210, 470],
+          outer: [760, 1300],
+          width: [0.7, 2.2],
+        }),
       },
     ];
   }),
@@ -100,7 +136,11 @@ function ImpactLines({ tone, lines }) {
     >
       <g className="pt-wedges">
         {lines.map((points, i) => (
-          <polygon key={i} points={points} className={`pt-wedge pt-wedge--${tone}`} />
+          <polygon
+            key={i}
+            points={points}
+            className={`pt-wedge pt-wedge--${tone}`}
+          />
         ))}
       </g>
       <g className="pt-lines">
@@ -128,7 +168,7 @@ function prefersReducedMotion() {
 }
 
 /**
- * Persona 3 Reload 3-Cut Impact Transition (Enter-Only).
+ * 3-Cut Impact Transition (Enter-Only).
  * - Zero exit animation when returning to Main Menu.
  * - Skips initial cold boot so landing paints immediately.
  * - Plays 3 short cuts (~120ms) built from the destination page's own live
@@ -172,7 +212,10 @@ export default function PageTransition({ children, variant = "default" }) {
     : { background: bg };
 
   return (
-    <div className={`pt-root${showImpact ? " is-impacting" : ""}`} style={rootStyle}>
+    <div
+      className={`pt-root${showImpact ? " is-impacting" : ""}`}
+      style={rootStyle}
+    >
       {showImpact && entry && lines && (
         <div className="pt-impact" aria-hidden="true">
           <div className="pt-cut pt-cut-1">

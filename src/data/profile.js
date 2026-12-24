@@ -5,9 +5,9 @@
  */
 const DEFAULT_PROFILE = {
   seo: {
-    title: "Alejandro Cardona Monsalve — Persona 3 Reload Portfolio",
+    title: "Alejandro Cardona Monsalve — Portfolio",
     description:
-      "Interactive Persona 3 Reload-themed developer portfolio of Alejandro Cardona Monsalve — Web Developer & Software Engineering student based in Medellín, Colombia.",
+      "Interactive developer portfolio of Alejandro Cardona Monsalve — Web Developer & Software Engineering student based in Medellín, Colombia.",
   },
   menuTag: {
     line1: "Alejandro's",
@@ -25,19 +25,79 @@ const DEFAULT_PROFILE = {
     experience: "2024 – PRESENT",
     bio: "Software Engineering student who creates dynamic, accessible, and optimized interfaces — specialized in the React ecosystem and modern web technologies.",
     equippedSkills: [
-      { name: "HTML", tag: "HTML", color: "#ff5c39", desc: "Semantics, accessibility, and structure." },
-      { name: "CSS", tag: "CSS", color: "#3ce2ff", desc: "Modern layouts, animations, responsive design." },
-      { name: "JavaScript", tag: "JS", color: "#ffbe55", desc: "ES6+, DOM, async/await." },
-      { name: "TypeScript", tag: "TS", color: "#3b82f6", desc: "Type-safe JavaScript." },
-      { name: "React", tag: "RCT", color: "#61dafb", desc: "Hooks, components, state management." },
-      { name: "Next.js", tag: "NXT", color: "#e5e7eb", desc: "SSR, SSG, routing, API routes." },
-      { name: "Tailwind CSS", tag: "TW", color: "#38d9a9", desc: "Utility-first, responsive, dark mode." },
-      { name: "PostgreSQL", tag: "SQL", color: "#8c9eff", desc: "Queries, relations, modeling." },
-      { name: "Astro", tag: "AST", color: "#ff85a8", desc: "Build fast websites with components." },
-      { name: "Supabase", tag: "SB", color: "#4de1c1", desc: "PostgreSQL, Authentication, Storage." },
-      { name: "n8n", tag: "N8N", color: "#ea4b71", desc: "Workflow automation and API integrations." },
+      {
+        name: "HTML",
+        tag: "HTML",
+        color: "#ff5c39",
+        desc: "Semantics, accessibility, and structure.",
+      },
+      {
+        name: "CSS",
+        tag: "CSS",
+        color: "#3ce2ff",
+        desc: "Modern layouts, animations, responsive design.",
+      },
+      {
+        name: "JavaScript",
+        tag: "JS",
+        color: "#ffbe55",
+        desc: "ES6+, DOM, async/await.",
+      },
+      {
+        name: "TypeScript",
+        tag: "TS",
+        color: "#3b82f6",
+        desc: "Type-safe JavaScript.",
+      },
+      {
+        name: "React",
+        tag: "RCT",
+        color: "#61dafb",
+        desc: "Hooks, components, state management.",
+      },
+      {
+        name: "Next.js",
+        tag: "NXT",
+        color: "#e5e7eb",
+        desc: "SSR, SSG, routing, API routes.",
+      },
+      {
+        name: "Tailwind CSS",
+        tag: "TW",
+        color: "#38d9a9",
+        desc: "Utility-first, responsive, dark mode.",
+      },
+      {
+        name: "PostgreSQL",
+        tag: "SQL",
+        color: "#8c9eff",
+        desc: "Queries, relations, modeling.",
+      },
+      {
+        name: "Astro",
+        tag: "AST",
+        color: "#ff85a8",
+        desc: "Build fast websites with components.",
+      },
+      {
+        name: "Supabase",
+        tag: "SB",
+        color: "#4de1c1",
+        desc: "PostgreSQL, Authentication, Storage.",
+      },
+      {
+        name: "n8n",
+        tag: "N8N",
+        color: "#ea4b71",
+        desc: "Workflow automation and API integrations.",
+      },
       { name: "C#", tag: "C#", color: "#a855f7", desc: "Basic OOP knowledge." },
-      { name: "Git & GitHub", tag: "GIT", color: "#ff9f43", desc: "Version control and collaborative workflow." },
+      {
+        name: "Git & GitHub",
+        tag: "GIT",
+        color: "#ff9f43",
+        desc: "Version control and collaborative workflow.",
+      },
     ],
     specializations: [
       {
@@ -77,7 +137,8 @@ const DEFAULT_PROFILE = {
         year: "2026",
         title: "TO-DO APP",
         repoPath: "Alej0510/To-Do",
-        summary: "A simple To-Do application for managing daily tasks with a dark mode toggle.",
+        summary:
+          "A simple To-Do application for managing daily tasks with a dark mode toggle.",
         tags: [
           { tag: "RCT", name: "React" },
           { tag: "TS", name: "TypeScript" },
@@ -113,19 +174,22 @@ const DEFAULT_PROFILE = {
         label: "Frontend & UI",
         meta: "FRONTEND",
         headline: "HTML • CSS • JavaScript • TypeScript",
-        detail: "Responsive, accessible interfaces with React, Next.js, Astro, and Tailwind CSS.",
+        detail:
+          "Responsive, accessible interfaces with React, Next.js, Astro, and Tailwind CSS.",
       },
       {
         label: "Backend & Data",
         meta: "BACKEND",
         headline: "PostgreSQL • Supabase • C#",
-        detail: "Relational data modeling, authentication, storage, and basic object-oriented programming.",
+        detail:
+          "Relational data modeling, authentication, storage, and basic object-oriented programming.",
       },
       {
         label: "Workflow & Tools",
         meta: "TOOLS",
         headline: "Git & GitHub • n8n",
-        detail: "Version control, collaborative development workflows, and n8n automation pipelines.",
+        detail:
+          "Version control, collaborative development workflows, and n8n automation pipelines.",
       },
     ],
     projectsStory:
@@ -135,25 +199,29 @@ const DEFAULT_PROFILE = {
         label: "Raíces",
         meta: "2026 • IN PROGRESS",
         headline: "Café Website — Marinilla, Antioquia",
-        detail: "Website for a café located in Marinilla, Antioquia, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
+        detail:
+          "Website for a café located in Marinilla, Antioquia, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
       },
       {
         label: "To-Do App",
         meta: "2026 • COMPLETED",
         headline: "Task Management App",
-        detail: "A simple To-Do application for managing daily tasks with a dark mode toggle. Built with React and TypeScript.",
+        detail:
+          "A simple To-Do application for managing daily tasks with a dark mode toggle. Built with React and TypeScript.",
       },
       {
         label: "5 Direcciones",
         meta: "2026 • COMPLETED",
         headline: "Business Consulting Website — Medellín",
-        detail: "Website for a business consulting firm located in Medellín, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
+        detail:
+          "Website for a business consulting firm located in Medellín, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
       },
       {
         label: "Estilo Gráfico",
         meta: "2026 • COMPLETED",
         headline: "Graphic Design Company Website — Medellín",
-        detail: "A website for a graphic design company located in Medellín, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
+        detail:
+          "A website for a graphic design company located in Medellín, Colombia. Built with Astro, Tailwind CSS, and TypeScript.",
       },
     ],
     languagesStory:
@@ -169,7 +237,8 @@ const DEFAULT_PROFILE = {
         label: "English",
         meta: "B2",
         headline: "Upper-Intermediate (B2)",
-        detail: "Able to read technical documentation, write clear messages, and communicate in professional settings.",
+        detail:
+          "Able to read technical documentation, write clear messages, and communicate in professional settings.",
       },
     ],
   },
@@ -193,7 +262,8 @@ const DEFAULT_PROFILE = {
       category: "personal",
       year: "2026",
       status: "COMPLETED",
-      summary: "A simple To-Do application for managing daily tasks with a dark mode toggle.",
+      summary:
+        "A simple To-Do application for managing daily tasks with a dark mode toggle.",
       role: "DESIGN & FRONT-END",
       tags: ["React", "TypeScript"],
       liveUrl: "https://to-do-two-wheat.vercel.app/",
@@ -206,7 +276,8 @@ const DEFAULT_PROFILE = {
       category: "client",
       year: "2026",
       status: "COMPLETED",
-      summary: "Website for a business consulting firm located in Medellín, Colombia.",
+      summary:
+        "Website for a business consulting firm located in Medellín, Colombia.",
       role: "DESIGN & FRONT-END",
       tags: ["Astro", "Tailwind CSS", "TypeScript"],
       liveUrl: "https://www.5direcciones.com.co/",
@@ -218,7 +289,8 @@ const DEFAULT_PROFILE = {
       category: "client",
       year: "2026",
       status: "COMPLETED",
-      summary: "A website for a graphic design company located in Medellín, Colombia.",
+      summary:
+        "A website for a graphic design company located in Medellín, Colombia.",
       role: "DESIGN & FRONT-END",
       tags: ["Astro", "Tailwind CSS", "TypeScript"],
       liveUrl: "https://www.estilografico.co/",
@@ -230,7 +302,8 @@ const DEFAULT_PROFILE = {
       category: "client",
       year: "2026",
       status: "COMPLETED",
-      summary: "Multi-page website for a Colombian pallet and cable reel manufacturer.",
+      summary:
+        "Multi-page website for a Colombian pallet and cable reel manufacturer.",
       role: "DESIGN & FRONT-END",
       tags: ["Astro", "Tailwind CSS"],
       liveUrl: "https://palletcol.com/",
@@ -264,7 +337,9 @@ const DEFAULT_PROFILE = {
 
 // Astro only exposes PUBLIC_-prefixed env vars (old Vite build used VITE_USE_DUMMY)
 const useDummy = import.meta.env.PUBLIC_USE_DUMMY === "true";
-const localModules = useDummy ? {} : import.meta.glob("./profile.local.js", { eager: true });
+const localModules = useDummy
+  ? {}
+  : import.meta.glob("./profile.local.js", { eager: true });
 const localOverrides = localModules["./profile.local.js"]?.default || {};
 
 function deepMerge(base, override) {

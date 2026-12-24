@@ -4,9 +4,9 @@ import { ROUTE_THEMES } from "../data/themes";
 
 /**
  * Route shell for every Astro page: wraps the destination view in the
- * Persona 3 Reload 3-cut impact transition and keeps the same lazy-chunk
+ * 3-cut impact transition and keeps the same lazy-chunk
  * loading (with Suspense fallback painting the route background) as the
- * old react-router SPA. All lazy views are declared at module scope.
+ * old SPA. All lazy views are declared at module scope.
  */
 const MenuView = lazy(() => import("./MenuView"));
 const AboutMe = lazy(() => import("./AboutMe"));
