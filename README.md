@@ -1,8 +1,8 @@
 <div align="center">
 
-# AD PORTFOLIO
+# PORTFOLIO
 
-Interactive developer portfolio for **Alejandro Cardona Monsalve** inspired by *Persona 3 Reload* — built with **Astro 7** (static output) and **React 19** islands, featuring character-free CSS/SVG/Canvas animated route backgrounds and a persistent, route-reactive S.E.E.S. Walkman HUD.
+Interactive developer portfolio for **Alejandro Cardona Monsalve** inspired by *Persona 3 Reload* — built with **Astro 7** (static output) and **React 19** islands, featuring CSS/SVG/Canvas animated route backgrounds and a persistent, route-reactive Walkman HUD.
 
 <p>
   <img src="https://img.shields.io/badge/Astro-7-0b1021?style=flat-square&logo=astro&logoColor=ff5d01" alt="Astro 7" />
@@ -12,16 +12,6 @@ Interactive developer portfolio for **Alejandro Cardona Monsalve** inspired by *
 </p>
 
 </div>
-
----
-
-## Highlights
-
-- **6 Static Routes** — `/` (Main Menu), `/about` (`About Me`), `/resume` (`Resume` with downloadable `Curriculum.pdf`), `/github` (`GitHub` with live REST API stats and 10-minute session caching), `/sideproj` (`Projects` filterable Quest Board), and `/socials` (`Socials`).
-- **Astro Static Build + React 19 Islands** — Pages are prerendered to `dist/` with link prefetching and Astro's `<ClientRouter />` View Transitions for SPA-smooth navigation.
-- **Persistent Shell & Audio** — The floating S.E.E.S. Walkman HUD (`MusicPlayer`) and global UI click SFX (`GlobalEffects`) persist across route changes without interrupting playback.
-- **Animated Route Backgrounds** — Character-free CSS/SVG/Canvas palettes per route with GPU-composited 3-cut abstract impact transitions (respecting `prefers-reduced-motion`).
-- **Keyboard & Mouse** — `↑↓` select, `←→` switch tabs/filters, `Enter` inspect, `Esc` back.
 
 ---
 
@@ -44,43 +34,6 @@ src/
   styles/                 # Global styles, font declarations, and design tokens
   views/                  # React 19 view components mounted inside Astro pages
 ```
-
----
-
-## Customize Your Info
-
-All portfolio content lives in [`src/data/profile.js`](src/data/profile.js) under `DEFAULT_PROFILE` (currently populated with Alejandro Cardona Monsalve's details).
-
-You have two ways to customize it:
-
-1. **Edit directly:** Update `DEFAULT_PROFILE` in `src/data/profile.js`.
-2. **Keep overrides out of Git:** Create `src/data/profile.local.js` (gitignored) exporting your overrides — it is automatically deep-merged over `DEFAULT_PROFILE`.
-
-Background music is loaded from `src/assets/audio/bgm-theme.mp3` (if present) and configured in [`src/data/playlist.js`](src/data/playlist.js).
-
----
-
-## Scripts & Local Development
-
-Requires **pnpm**.
-
-```bash
-git clone https://github.com/Alej0510/Portfolio.git
-cd Portfolio
-pnpm install
-pnpm run dev
-```
-
-Available scripts (from `package.json`):
-
-| Command | Description |
-| --- | --- |
-| `pnpm run dev` | Start the Astro dev server |
-| `pnpm run dev:dummy` | Start Astro dev with `PUBLIC_USE_DUMMY=true` (ignores `src/data/profile.local.js` and uses `DEFAULT_PROFILE`). Uses Windows `cmd /c` syntax in `package.json`. |
-| `pnpm run build` | Build the static site to `./dist` |
-| `pnpm run preview` | Preview the production `./dist` build locally |
-| `pnpm run lint` | Run ESLint across the project |
-| `pnpm run deploy` | Builds `./dist` (via `predeploy`) and deploys it with `cf deploy ./dist` |
 
 ---
 
