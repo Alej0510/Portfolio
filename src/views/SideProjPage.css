@@ -438,37 +438,55 @@
     position: relative;
     top: auto;
     left: auto;
-    font-size: 36px;
+    font-size: 30px;
+    padding: 0 2px;
   }
   .qst-overlay {
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 10px 72px;
+    /* bottom padding clears the fixed mobile controls + the floating BACK pill */
+    padding: 10px 10px 118px;
     gap: 10px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     pointer-events: auto;
   }
   .qst-board {
     width: 100%;
     max-height: none;
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-    padding: 16px 14px 18px;
-    gap: 12px;
+    padding: 12px 12px 14px;
+    gap: 10px;
   }
-  .qst-watermark { font-size: 18px; }
+  .qst-watermark { font-size: 16px; }
+  .qst-header { gap: 8px; }
   .qst-tab-key { display: none; }
-  .qst-tab-btn { font-size: 14px; padding: 5px 10px; }
+  .qst-tab-btn { font-size: 13px; padding: 4px 8px; }
   .qst-cols { display: none; }
+  .qst-list { gap: 6px; }
+  .qst-row-slash,
+  .qst-row-outer.active .qst-row-slash { height: 52px; }
+  .qst-row,
+  .qst-row-outer.active .qst-row { height: 48px; }
   .qst-row-content {
-    grid-template-columns: 28px 1fr auto;
-    padding: 0 12px 0 calc(16% + 22px);
+    grid-template-columns: 26px 1fr auto;
+    padding: 0 10px 0 calc(10% + 14px);
     gap: 8px;
   }
   .qst-row-year { display: none; }
-  .qst-row-title { font-size: 17px; }
-  .qst-task-box { padding: 12px 14px; }
-  .qst-task-desc { font-size: 13px; }
-  .qst-open-btn { width: 100%; font-size: 16px; }
+  .qst-row-title {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qst-row-status { font-size: 10px; padding: 3px 8px; }
+  .qst-task-box { padding: 12px; gap: 8px; }
+  .qst-task-label { font-size: 16px; }
+  .qst-task-desc { font-size: 12.5px; line-height: 1.45; }
+  .qst-task-role { font-size: 10px; margin-top: -2px; }
+  .qst-tag { font-size: 10px; padding: 3px 8px; }
+  .qst-open-btn { width: 100%; font-size: 15px; }
   .qst-actions { width: 100%; }
   .qst-footer { display: none; }
   .qst-mobile-controls {
