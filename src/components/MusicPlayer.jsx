@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { normalizePath } from "../lib/path";
+import { goBack } from "../lib/navigation";
 import walkmanImg from "../assets/images/player/walkman.webp";
 import earcupImg from "../assets/images/player/earcup.webp";
+// Astro 7 resolves local image imports to ImageMetadata ({ src, width, height })
+// rather than a plain URL string — use `.src` for <img src>.
+const walkmanSrc = walkmanImg.src ?? walkmanImg;
+const earcupSrc = earcupImg.src ?? earcupImg;
 import "./MusicPlayer.css";
 
 const ROUTE_THEMES = {
@@ -42,6 +47,26 @@ const ROUTE_THEMES = {
     hue: "0deg",
   },
 };
+
+/**
+ * Current route path, kept in sync with Astro's ClientRouter. The player
+ * island is persisted across navigations (transition:persist), so it never
+ * remounts — instead we re-read the pathname on every `astro:page-load`.
+ */
+function useCurrentPath() {
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/",
+  );
+
+  useEffect(() => {
+    const update = () => setPathname(normalizePath(window.location.pathname));
+    update();
+    document.addEventListener("astro:page-load", update);
+    return () => document.removeEventListener("astro:page-load", update);
+  }, []);
+
+  return pathname;
+}
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "00:00";
@@ -121,11 +146,11 @@ export default function MusicPlayer({
   autoPlay = false,
   initialVolume = 0.4,
 }) {
-  const location = useLocation();
+  const pathname = useCurrentPath();
   const resolvedTracks =
     tracks.length > 0
       ? tracks
-      : [{ id: "bgm", title: "COLOR YOUR NIGHT", artist: "P3R OST", tag: "OST", duration: 223, src }];
+      : [{ id: "bgm", title: "GENTLE GROOVE", artist: "", tag: "BGM", duration: 154, src }];
 
   const [trackIdx, setTrackIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -139,6 +164,8 @@ export default function MusicPlayer({
   const [kick, setKick] = useState(false);
 
   const audioRef = useRef(null);
+  // OLED time text is driven imperatively (refs) so playing audio never
+  // triggers a per-second React re-render of the whole player.
   const oledTimeRef = useRef(null);
   const expandedRef = useRef(expanded);
   const wantPlayRef = useRef(autoPlay);
@@ -151,7 +178,7 @@ export default function MusicPlayer({
   }, [expanded]);
 
   const currentTrack = resolvedTracks[trackIdx] || resolvedTracks[0];
-  const theme = ROUTE_THEMES[location.pathname] || ROUTE_THEMES.default;
+  const theme = ROUTE_THEMES[pathname] || ROUTE_THEMES.default;
 
   const triggerKick = () => {
     setKick(true);
@@ -163,6 +190,14 @@ export default function MusicPlayer({
     if (!audio) return;
     audio.volume = muted ? 0 : volSteps / 8;
   }, [volSteps, muted]);
+
+  // Initialize the OLED time readout on mount (render leaves it empty on the
+  // server; the ref keeps it updated without re-renders afterwards).
+  useEffect(() => {
+    if (oledTimeRef.current) {
+      oledTimeRef.current.textContent = fmtTime(lastSecRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -243,6 +278,9 @@ export default function MusicPlayer({
     lastSecRef.current = 0;
     setCurrentTime(0);
     setDuration(currentTrack.duration || 0);
+    if (oledTimeRef.current) {
+      oledTimeRef.current.textContent = fmtTime(0);
+    }
     audio.load();
     if (wantPlayRef.current) {
       audio.play().catch(() => {});
@@ -351,7 +389,9 @@ export default function MusicPlayer({
                       )}
                       <img
                         className="p3m-earcup-img"
-                        src={earcupImg}
+                        src={earcupSrc}
+                        width={earcupSrc.width}
+                        height={earcupSrc.height}
                         decoding="async"
                         alt=""
                         style={{
@@ -576,20 +616,40 @@ export default function MusicPlayer({
         )}
 
         <div className="p3m-walkman-col">
-          <button
-            type="button"
-            className="p3m-hud-toggle"
-            onClick={toggleHud}
-            style={{
-              background: `${theme.deep}e8`,
-              borderColor: theme.accent,
-              color: theme.accent,
-            }}
-            title={expanded ? "Hide player controls" : "Open player & playlist"}
-          >
-            <ChevronIcon accent={theme.accent} deep={theme.deep} rot={expanded ? -90 : 90} />
-            <span>{expanded ? "HIDE" : "HUD"}</span>
-          </button>
+          <div className="p3m-dock-actions">
+            {pathname !== "/" && (
+              <button
+                type="button"
+                className="p3m-back-btn"
+                onClick={goBack}
+                style={{
+                  background: `${theme.deep}e8`,
+                  borderColor: theme.accent,
+                  color: theme.accent,
+                }}
+                aria-label="Go back to the previous page"
+                title="Go back (ESC)"
+              >
+                <ChevronIcon accent={theme.accent} deep={theme.deep} rot={180} />
+                <span>BACK</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="p3m-hud-toggle"
+              onClick={toggleHud}
+              style={{
+                background: `${theme.deep}e8`,
+                borderColor: theme.accent,
+                color: theme.accent,
+              }}
+              title={expanded ? "Hide player controls" : "Open player & playlist"}
+            >
+              <ChevronIcon accent={theme.accent} deep={theme.deep} rot={expanded ? -90 : 90} />
+              <span>{expanded ? "HIDE" : "HUD"}</span>
+            </button>
+          </div>
 
           <div
             className={`p3m-walkman${isPlaying ? " playing" : ""}${kick ? " kicking" : ""}`}
@@ -610,7 +670,9 @@ export default function MusicPlayer({
           >
             <img
               className="p3m-walkman-img"
-              src={walkmanImg}
+              src={walkmanSrc}
+              width={walkmanSrc.width}
+              height={walkmanSrc.height}
               decoding="async"
               alt=""
               style={theme.hue === "0deg" ? undefined : { filter: `hue-rotate(${theme.hue})` }}
@@ -624,7 +686,7 @@ export default function MusicPlayer({
                 <span className="p3m-oled-col c4" />
                 <span className="p3m-oled-col c5" />
               </div>
-              <span className="p3m-oled-txt" ref={oledTimeRef}>{fmtTime(lastSecRef.current)}</span>
+              <span className="p3m-oled-txt" ref={oledTimeRef} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
             </div>
 
             <button

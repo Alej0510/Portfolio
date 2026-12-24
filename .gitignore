@@ -11,6 +11,7 @@ dist-ssr/
 build/
 .vite/
 .cache/
+.astro/
 .eslintcache
 *.tsbuildinfo
 
@@ -55,8 +56,6 @@ ehthumbs.db
 
 # Local raw asset collection & copyrighted BGM (deployed via Cloudflare, not pushed to Git)
 collection/
-src/assets/videos/
-src/assets/audio/bgm-theme.mp3
 
 # Local personal profile overrides (keeps public repo free of personal info)
 src/data/profile.local.js

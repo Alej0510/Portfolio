@@ -12,11 +12,11 @@ const colorYourNight = bgmModules["../assets/audio/bgm-theme.mp3"] || "";
 export const PLAYLIST = colorYourNight
   ? [
       {
-        id: "color-your-night",
-        title: "COLOR YOUR NIGHT",
-        artist: "Azumi Takahashi, Lotus Juice",
-        tag: "OST",
-        duration: 223,
+        id: "gentle-groove",
+        title: "GENTLE GROOVE",
+        artist: "",
+        tag: "BGM",
+        duration: 154, // 2:34
         src: colorYourNight,
       },
     ]

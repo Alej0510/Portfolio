@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { navigate } from "astro:transitions/client";
 import profile from "../data/profile";
 import "./P3Menu.css";
 
@@ -12,7 +13,7 @@ const ITEMS = [
 
 const CLIP_POLY = (w, h) => `polygon(0px 0px, ${w}px ${h * 0.5}px, 0px ${h}px)`;
 
-export default function P3Menu({ onNavigate, onPrefetch }) {
+export default function P3Menu() {
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
@@ -25,20 +26,17 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const activate = (idx) => {
-    setActive(idx);
-    onPrefetch?.(ITEMS[idx]?.page);
-  };
+  const activate = (idx) => setActive(idx);
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "ArrowUp") setActive((i) => Math.max(0, i - 1));
       if (e.key === "ArrowDown") setActive((i) => Math.min(ITEMS.length - 1, i + 1));
-      if (e.key === "Enter") onNavigate?.(ITEMS[active].page);
+      if (e.key === "Enter") navigate(`/${ITEMS[active].page}/`);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, onNavigate]);
+  }, [active]);
 
   return (
     <div className="p3-overlay">
@@ -59,7 +57,8 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
           return (
             <a
               key={item.id}
-              href="#"
+              href={`/${item.page}/`}
+              data-astro-prefetch="hover"
               className={`p3-row${isActive ? " active" : ""}`}
               style={{
                 marginRight: item.offsetX,
@@ -67,7 +66,9 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
               }}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate?.(item.page);
+                // Keyboard activation (Enter on a focused link) is already
+                // handled by the window keydown handler above.
+                if (e.detail > 0) navigate(`/${item.page}/`);
               }}
               onPointerEnter={() => activate(i)}
               onFocus={() => activate(i)}

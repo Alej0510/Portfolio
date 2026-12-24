@@ -552,8 +552,16 @@
     pointer-events: auto;
   }
   .eq-bar, .eq-bar-red { width: 92vw; height: 54px; }
+  /* Touch screens: no sticky hover/selected decorations on the channel bars
+     (raised height, red slash, white sweep) — the panel below already shows
+     the selected channel, so the bars stay uniform and nothing looks stuck. */
   .eq-bar-outer.active .eq-bar,
-  .eq-bar-outer.active .eq-bar-red { height: 68px; }
+  .eq-bar-outer.active .eq-bar-red { height: 54px; }
+  .eq-bar-outer.active .eq-bar-frame,
+  .eq-bar-outer.active .eq-bar-red { opacity: 0; }
+  .eq-bar-outer.active .eq-bar-fill { transform: translate3d(100%, 0, 0); }
+  .eq-bar-outer.active .eq-icon { color: #e6df38; }
+  .eq-bar-outer.active .eq-label { color: var(--p3-white); }
   .eq-label { font-size: 20px; letter-spacing: 2px; }
   .eq-stats { display: none; }
   .eq-panel {

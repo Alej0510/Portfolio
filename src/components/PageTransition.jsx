@@ -1,9 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { IMPACT_FRAMES } from "../data/impacts";
 import { ROUTE_THEMES } from "../data/themes";
 import "./PageTransition.css";
 
-let hasBooted = false;
+/**
+ * Astro's ClientRouter fires `astro:after-swap` right after a client-side
+ * navigation swaps in the new page DOM (before its islands hydrate). We use
+ * that signal — instead of a mount order flag — to decide whether the 3-cut
+ * impact should play, which keeps server-rendered output and cold-boot
+ * hydration consistent (no impact) while still playing it on every in-site
+ * navigation.
+ */
+let pendingImpact = false;
+
+if (typeof document !== "undefined") {
+  document.addEventListener("astro:after-swap", () => {
+    pendingImpact = true;
+  });
+}
 
 /** Total length of the 3-cut impact. Keep in sync with --pt-ms in the CSS. */
 export const IMPACT_MS = 120;
@@ -126,12 +140,21 @@ export default function PageTransition({ children, variant = "default" }) {
   const entry = IMPACT_FRAMES[variant];
   const lines = IMPACT_LINES[variant];
   const bg = entry ? entry.bg : ROUTE_THEMES.menu.bg;
-  const [showImpact, setShowImpact] = useState(
-    () => hasBooted && Boolean(entry) && !prefersReducedMotion(),
-  );
+  const [showImpact, setShowImpact] = useState(false);
+
+  // Only navigate (astro:after-swap), never cold boot. useLayoutEffect so the
+  // overlay is committed before the browser paints the destination page.
+  useLayoutEffect(() => {
+    if (pendingImpact && entry && !prefersReducedMotion()) {
+      pendingImpact = false;
+      // Intentional pre-paint flush so the impact overlay covers the first
+      // frame of the freshly swapped-in page.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setShowImpact(true);
+    }
+  }, [entry]);
 
   useEffect(() => {
-    hasBooted = true;
     if (!showImpact) return undefined;
     const t = setTimeout(() => setShowImpact(false), IMPACT_MS + 40);
     return () => clearTimeout(t);

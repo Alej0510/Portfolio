@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { goBack } from "../lib/navigation";
 import AbstractBackground from "../components/BgVideo";
 import profile from "../data/profile";
 import "./SideProjPage.css";
@@ -13,7 +13,6 @@ const TABS = [
 const QUESTS = profile.projects;
 
 export default function SideProjPage() {
-  const navigate = useNavigate();
   const [tabIdx, setTabIdx] = useState(0);
   const [active, setActive] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -46,11 +45,11 @@ export default function SideProjPage() {
       if (e.key === "Enter" && (selected?.liveUrl || selected?.repoUrl)) {
         window.open(selected.liveUrl || selected.repoUrl, "_blank");
       }
-      if (e.key === "Escape" || e.key === "Backspace") navigate(-1);
+      if (e.key === "Escape" || e.key === "Backspace") goBack();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [filtered.length, navigate, selected, tabIdx]);
+  }, [filtered.length, selected, tabIdx]);
 
   return (
     <div id="menu-screen" style={{ background: "#18121c" }}>
@@ -165,7 +164,7 @@ export default function SideProjPage() {
       </div>
 
       <div className="qst-mobile-controls" aria-label="Projects mobile controls">
-        <button className="qst-mobile-btn" type="button" onClick={() => navigate(-1)}>
+        <button className="qst-mobile-btn" type="button" onClick={() => goBack()}>
           BACK
         </button>
         <button

@@ -1,0 +1,42 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import profile from '../data/profile';
+import { PLAYLIST } from '../data/playlist';
+import MusicPlayer from '../components/MusicPlayer.jsx';
+import GlobalEffects from '../components/GlobalEffects.jsx';
+import '../styles/fonts.css';
+import '../styles/index.css';
+import '../styles/App.css';
+
+const { title = profile.seo.title, description = profile.seo.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0a2fb6" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <!-- GitHub stats are fetched client-side on /github/ and /socials/ -->
+    <link rel="preconnect" href="https://api.github.com" crossorigin />
+    <ClientRouter />
+  </head>
+  <body style="background:#0a2fb6;margin:0">
+    <main style="width:100%;height:100%">
+      <slot />
+    </main>
+    <div class="p3-atlus-credit" aria-label="Asset attribution">
+      Persona 3 Reload assets © ATLUS / SEGA
+    </div>
+
+    <!-- Persisted shell: survives every client-side navigation without remounting,
+         so BGM playback, the WebAudio click buffer and the dbl-click guard never restart.
+         Hydrated when the browser is idle so the page's first paint / interactivity
+         is never blocked by island hydration. -->
+    <GlobalEffects client:idle transition:persist="global-effects" />
+    <MusicPlayer tracks={PLAYLIST} autoPlay={false} initialVolume={0.4} client:idle transition:persist="music-player" />
+  </body>
+</html>

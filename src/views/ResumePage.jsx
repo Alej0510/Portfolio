@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { goBack } from "../lib/navigation";
 import AbstractBackground from "../components/BgVideo";
 import profile from "../data/profile";
 import "./ResumePage.css";
@@ -40,7 +40,6 @@ const ARCANAS = [
 ];
 
 export default function ResumePage() {
-  const navigate = useNavigate();
   const [arcanaIdx, setArcanaIdx] = useState(0);
   const [entryIdx, setEntryIdx] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -71,12 +70,12 @@ export default function ResumePage() {
       } else if (e.key === "ArrowDown") {
         setEntryIdx((i) => Math.min(current.entries.length - 1, i + 1));
       } else if (e.key === "Escape" || e.key === "Backspace") {
-        navigate(-1);
+        goBack();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current.entries.length, navigate]);
+  }, [current.entries.length]);
 
   return (
     <div id="menu-screen" style={{ background: "#1b1e23" }}>
@@ -178,7 +177,7 @@ export default function ResumePage() {
       </div>
 
       <div className="sl-mobile-controls" aria-label="Resume mobile controls">
-        <button className="sl-mobile-btn" type="button" onClick={() => navigate(-1)}>
+        <button className="sl-mobile-btn" type="button" onClick={() => goBack()}>
           BACK
         </button>
         <button className="sl-mobile-btn" type="button" onClick={() => stepArcana(1)}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { goBack } from "../lib/navigation";
 import AbstractBackground from "../components/BgVideo";
 import profile from "../data/profile";
 import { ROUTE_THEMES } from "../data/themes";
@@ -22,7 +22,6 @@ export default function AboutMe() {
   const [revealed, setRevealed] = useState(false);
   const [activeSkill, setActiveSkill] = useState(0);
   const [activePillar, setActivePillar] = useState(0);
-  const navigate = useNavigate();
 
   const selectedIndex = active >= 0 ? active : 0;
 
@@ -64,11 +63,11 @@ export default function AboutMe() {
       if (e.key === "ArrowUp") setActive((i) => Math.max(0, i - 1));
       if (e.key === "ArrowDown") setActive((i) => Math.min(ITEMS.length - 1, i + 1));
       if (e.key === "Enter" || e.key === "ArrowRight") setRevealed(true);
-      if (e.key === "ArrowLeft" || e.key === "Escape" || e.key === "Backspace") navigate(-1);
+      if (e.key === "ArrowLeft" || e.key === "Escape" || e.key === "Backspace") goBack();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate, revealed]);
+  }, [revealed]);
 
   const currentSkill = EQUIPPED_SKILLS[activeSkill];
   const currentSpec = SPECIALIZATIONS[activePillar];
@@ -312,7 +311,7 @@ export default function AboutMe() {
         <button
           className="sc-mobile-btn"
           type="button"
-          onClick={() => (revealed ? setRevealed(false) : navigate(-1))}
+          onClick={() => (revealed ? setRevealed(false) : goBack())}
         >
           {revealed ? "CLOSE" : "BACK"}
         </button>

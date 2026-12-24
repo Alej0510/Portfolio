@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { goBack } from "../lib/navigation";
 import AbstractBackground from "../components/BgVideo";
 import profile from "../data/profile";
 import { fetchGitHubStats } from "../services/githubService";
@@ -40,7 +40,6 @@ const COMPENDIUM = [
 ];
 
 export default function GitHubPage() {
-  const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [stats, setStats] = useState({ repos: 0, stars: 0, followers: 0 });
@@ -78,11 +77,11 @@ export default function GitHubPage() {
       if (e.key === "ArrowUp") setActive((i) => Math.max(0, i - 1));
       if (e.key === "ArrowDown") setActive((i) => Math.min(COMPENDIUM.length - 1, i + 1));
       if (e.key === "Enter") window.open(current.url, "_blank");
-      if (e.key === "ArrowLeft" || e.key === "Escape" || e.key === "Backspace") navigate(-1);
+      if (e.key === "ArrowLeft" || e.key === "Escape" || e.key === "Backspace") goBack();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current.url, navigate]);
+  }, [current.url]);
 
   return (
     <div id="menu-screen" style={{ background: "#220613" }}>
@@ -190,7 +189,7 @@ export default function GitHubPage() {
       </div>
 
       <div className="cp-mobile-controls" aria-label="GitHub mobile controls">
-        <button className="cp-mobile-btn" type="button" onClick={() => navigate(-1)}>
+        <button className="cp-mobile-btn" type="button" onClick={() => goBack()}>
           BACK
         </button>
         <button className="cp-mobile-btn" type="button" onClick={() => window.open(current.url, "_blank")}>

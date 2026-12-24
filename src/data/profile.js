@@ -262,7 +262,8 @@ const DEFAULT_PROFILE = {
   },
 };
 
-const useDummy = import.meta.env.VITE_USE_DUMMY === "true";
+// Astro only exposes PUBLIC_-prefixed env vars (old Vite build used VITE_USE_DUMMY)
+const useDummy = import.meta.env.PUBLIC_USE_DUMMY === "true";
 const localModules = useDummy ? {} : import.meta.glob("./profile.local.js", { eager: true });
 const localOverrides = localModules["./profile.local.js"]?.default || {};
 

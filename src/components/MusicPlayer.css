@@ -124,7 +124,15 @@
 .p3m-side-vol { top: 68%; }
 
 /* Compact HUD Pill tucked cleanly above Walkman */
-.p3m-hud-toggle {
+.p3m-dock-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.p3m-hud-toggle,
+.p3m-back-btn {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -138,7 +146,14 @@
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   transition: transform 160ms var(--p3-ease), filter 160ms var(--p3-ease);
 }
-.p3m-hud-toggle:hover {
+
+/* BACK mirrors the HUD pill's slanted cut */
+.p3m-back-btn {
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 6px 100%);
+}
+
+.p3m-hud-toggle:hover,
+.p3m-back-btn:hover {
   transform: translateY(-1px) scale(1.04);
 }
 

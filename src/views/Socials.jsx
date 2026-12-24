@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import AbstractBackground from "./BgVideo";
+import { goBack } from "../lib/navigation";
+import AbstractBackground from "../components/BgVideo";
 import profile from "../data/profile";
 import icon1 from "../assets/images/icons/icon-github.webp";
 import icon2 from "../assets/images/icons/icon-linkedin.webp";
 import icon3 from "../assets/images/icons/icon-email.webp";
 import icon4 from "../assets/images/icons/icon-phone.svg";
+// Astro 7 resolves local image imports to ImageMetadata ({ src, width, height })
+// rather than a plain URL string — use `.src` for <img src>.
+const ICON_SRCS = [icon1, icon2, icon3, icon4].map((icon) => icon.src ?? icon);
 import { fetchGitHubStats, formatStatValue } from "../services/githubService";
 import "./Socials.css";
 
@@ -47,7 +50,7 @@ const getChannels = (githubStats) => [
     handle: profile.socials.githubHandle,
     roleTag: "OPEN SOURCE & BUILDS",
     icon: SOCIAL_ICONS.github,
-    barIcon: icon1,
+    barIcon: ICON_SRCS[0],
     effect: `Inspect ${profile.socials.githubHandle} repositories — React, Astro, TypeScript, and full-stack web projects.`,
     slots: [
       { category: "Primary", label: "GitHub Profile", shortUrl: profile.socials.githubShortUrl, url: profile.socials.githubUrl },
@@ -65,7 +68,7 @@ const getChannels = (githubStats) => [
     handle: profile.socials.linkedinHandle,
     roleTag: "EXPERIENCE & NETWORK",
     icon: SOCIAL_ICONS.linkedin,
-    barIcon: icon2,
+    barIcon: ICON_SRCS[1],
     effect: "Connect for frontend, full-stack, or junior software engineering opportunities.",
     slots: [
       { category: "Network", label: "LinkedIn Profile", shortUrl: profile.socials.linkedinShortUrl, url: profile.socials.linkedinUrl },
@@ -82,7 +85,7 @@ const getChannels = (githubStats) => [
     handle: EMAIL_ADDR,
     roleTag: "DIRECT CONTACT",
     icon: SOCIAL_ICONS.email,
-    barIcon: icon3,
+    barIcon: ICON_SRCS[2],
     effect: "Direct inbox for collaborations, freelance projects, and junior developer opportunities.",
     slots: [
       { category: "Quick", label: "Copy Email Address", shortUrl: "COPY", copy: EMAIL_ADDR },
@@ -100,7 +103,7 @@ const getChannels = (githubStats) => [
     handle: PHONE_NUM,
     roleTag: "DIRECT LINE",
     icon: SOCIAL_ICONS.phone,
-    barIcon: icon4,
+    barIcon: ICON_SRCS[3],
     effect: "Message me on WhatsApp for collaborations, freelance projects, or junior developer opportunities.",
     slots: [
       { category: "Quick", label: "Copy Phone Number", shortUrl: "COPY", copy: PHONE_NUM },
@@ -124,7 +127,6 @@ export default function Socials() {
   const [copied, setCopied] = useState(null);
   const [mounted, setMounted] = useState(false);
   const [githubStats, setGithubStats] = useState({ repos: "—", stars: "—" });
-  const navigate = useNavigate();
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setMounted(true));
@@ -171,16 +173,16 @@ export default function Socials() {
       } else if (e.key === "ArrowRight") {
         setActiveSlot((s) => (s + 1) % current.slots.length);
       } else if (e.key === "ArrowLeft") {
-        navigate(-1);
+        goBack();
       } else if (e.key === "Enter") {
         handleSlotAction(current.slots[safeSlot]);
       } else if (e.key === "Escape" || e.key === "Backspace") {
-        navigate(-1);
+        goBack();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [channels.length, current.slots, navigate, safeSlot]);
+  }, [channels.length, current.slots, safeSlot]);
 
   return (
     <div id="menu-screen" style={{ background: "#24220b" }}>
@@ -300,7 +302,7 @@ export default function Socials() {
       </div>
 
       <div className="eq-mobile-controls" aria-label="Socials mobile controls">
-        <button className="eq-mobile-btn" type="button" onClick={() => navigate(-1)}>
+        <button className="eq-mobile-btn" type="button" onClick={() => goBack()}>
           BACK
         </button>
         <button

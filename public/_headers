@@ -2,4 +2,9 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /index.html
+/about/index.html
+/resume/index.html
+/github/index.html
+/socials/index.html
+/sideproj/index.html
   Cache-Control: public, max-age=0, must-revalidate
